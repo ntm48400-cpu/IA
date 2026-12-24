@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f1c">
+  <meta name="description" content="ORION AI - Your personal AI workspace">
+  <title>ORION AI — Intelligence Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-logo">✧</div>
+      <div>
+        <strong>ORION<span> AI</span></strong>
+        <small>INTELLIGENCE SYSTEM</small>
+      </div>
+      <button class="mobile-close" id="closeSidebar">✕</button>
+    </div>
+
+    <button class="new-chat" id="newChat">
+      <span>＋</span> New conversation
+    </button>
+
+    <div class="side-section">
+      <div class="section-label">WORKSPACE</div>
+      <button class="nav-btn active" data-page="chat">
+        <span>◈</span> Assistant
+      </button>
+      <button class="nav-btn" data-page="tools">
+        <span>⚡</span> AI Tools
+      </button>
+      <button class="nav-btn" data-page="prompts">
+        <span>▤</span> Prompt library
+      </button>
+      <button class="nav-btn" data-page="history">
+        <span>◷</span> History
+      </button>
+    </div>
+
+    <div class="history-area">
+      <div class="section-label">RECENT CHATS</div>
+      <div id="recentChats"></div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="user-avatar">O</div>
+      <div class="user-info">
+        <strong>ORION USER</strong>
+        <small>Personal workspace</small>
+      </div>
+      <button id="settingsBtn" class="settings-icon">⚙</button>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn">☰</button>
+
+      <div class="top-title">
+        <span class="online-dot"></span>
+        ORION AI <span class="top-version">v1.0</span>
+      </div>
+
+      <div class="top-actions">
+        <span class="connection-status" id="connectionStatus">
+          LOCAL MODE
+        </span>
+        <button id="topSettings" class="icon-btn">⚙</button>
+      </div>
+    </header>
+
+    <!-- CHAT PAGE -->
+    <section class="page active" id="chatPage">
+
+      <div class="chat-scroll" id="chatScroll">
+
+        <div class="welcome" id="welcome">
+          <div class="orb-container">
+            <div class="orb-ring ring-one"></div>
+            <div class="orb-ring ring-two"></div>
+            <div class="orb">✧</div>
+          </div>
+
+          <div class="welcome-tag">YOUR PERSONAL AI</div>
+          <h1>What can I help<br>you <span>create?</span></h1>
+
+          <p>
+            Ask questions, generate code, explore ideas
+            and build something extraordinary.
+          </p>
+
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explique-moi comment fonctionne JavaScript.">
+              <span>⌘</span> Learn programming
+            </button>
+            <button class="suggestion" data-prompt="Donne-moi 10 idées de projets web originaux.">
+              <span>✦</span> Generate ideas
+            </button>
+            <button class="suggestion" data-prompt="Crée une page HTML moderne avec CSS.">
+              <span>⌁</span> Create a website
+            </button>
+            <button class="suggestion" data-prompt="Explique-moi les bases de la cybersécurité défensive.">
+              <span>◈</span> Explore technology
+            </button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="typing" id="typing">
+          <span></span><span></span><span></span>
+          <small>ORION IS THINKING</small>
+        </div>
+
+      </div>
+
+      <div class="composer-area">
+        <div class="composer">
+
+          <textarea
+            id="messageInput"
+            placeholder="Message ORION AI..."
+            rows="1"
+          ></textarea>
+
+          <div class="composer-bottom">
+            <div class="composer-left">
+              <button id="clearInput" title="Effacer">⌫</button>
+              <span>AI ASSISTANT</span>
+            </div>
+
+            <div class="composer-right">
+              <span class="model-label" id="modelLabel">LOCAL</span>
+              <button id="sendBtn" class="send-btn">↑</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="disclaimer">
+          ORION AI can make mistakes. Verify important information.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- TOOLS PAGE -->
+    <section class="page other-page" id="toolsPage">
+      <div class="page-heading">
+        <span class="eyebrow">ORION / TOOLKIT</span>
+        <h1>AI <span>Tools.</span></h1>
+        <p>Your intelligent productivity workspace.</p>
+      </div>
+
+      <div class="tool-grid">
+
+        <button class="tool-card" data-tool="code">
+          <div class="tool-icon blue">⌘</div>
+          <h3>Code Generator</h3>
+          <p>Generate programming examples and code templates.</p>
+          <span>OPEN TOOL →</span>
+        </button>
+
+        <button class="tool-card" data-tool="review">
+          <div class="tool-icon purple">⌕</div>
+          <h3>Code Review</h3>
+          <p>Inspect code and identify common issues.</p>
+          <span>OPEN TOOL →</span>
+        </button>
+
+        <button class="tool-card" data-tool="summary">
+          <div class="tool-icon cyan">▤</div>
+          <h3>Text Summarizer</h3>
+          <p>Condense long texts into useful summaries.</p>
+          <span>OPEN TOOL →</span>
+        </button>
+
+        <button class="tool-card" data-tool="ideas">
+          <div class="tool-icon orange">✦</div>
+          <h3>Idea Generator</h3>
+          <p>Discover projects, concepts and inspiration.</p>
+          <span>OPEN TOOL →</span>
+        </button>
+
+        <button class="tool-card" data-tool="translate">
+          <div class="tool-icon green">文</div>
+          <h3>Translator</h3>
+          <p>Translate text with an AI service or local demo.</p>
+          <span>OPEN TOOL →</span>
+        </button>
+
+        <button class="tool-card" data-tool="explain">
+          <div class="tool-icon pink">◉</div>
+          <h3>Explain Anything</h3>
+          <p>Understand difficult topics step by step.</p>
+          <span>OPEN TOOL →</span>
+        </button>
+
+      </div>
+
+      <div class="tool-workspace" id="toolWorkspace">
+        <div class="tool-workspace-head">
+          <div>
+            <span class="eyebrow">ORION / WORKSPACE</span>
+            <h2 id="toolTitle">Tool</h2>
+          </div>
+          <button id="closeTool" class="icon-btn">✕</button>
+        </div>
+
+        <label id="toolLabel" for="toolInput">INPUT</label>
+        <textarea id="toolInput" placeholder="Enter your content..."></textarea>
+
+        <div class="tool-controls" id="toolControls">
+          <select id="toolOption">
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="cpp">C++</option>
+          </select>
+        </div>
+
+        <button id="executeTool" class="primary-btn">GENERATE →</button>
+
+        <div class="tool-result" id="toolResult">
+          <span class="eyebrow">OUTPUT</span>
+          <pre id="toolOutput">Your result will appear here.</pre>
+          <button id="copyToolResult" class="secondary-btn">COPY RESULT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMPTS PAGE -->
+    <section class="page other-page" id="promptsPage">
+      <div class="page-heading">
+        <span class="eyebrow">ORION / LIBRARY</span>
+        <h1>Prompt <span>Library.</span></h1>
+        <p>Ready-to-use instructions for your AI assistant.</p>
+      </div>
+
+      <div class="prompt-list" id="promptList"></div>
+    </section>
+
+    <!-- HISTORY PAGE -->
+    <section class="page other-page" id="historyPage">
+      <div class="page-heading">
+        <span class="eyebrow">ORION / ARCHIVE</span>
+        <h1>Chat <span>History.</span></h1>
+        <p>Your locally saved conversations.</p>
+      </div>
+
+      <input id="historySearch" class="search-input"
+        placeholder="Search conversations...">
+
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page other-page" id="settingsPage">
+      <div class="page-heading">
+        <span class="eyebrow">ORION / CONFIGURATION</span>
+        <h1>System <span>Settings.</span></h1>
+        <p>Customize your workspace.</p>
+      </div>
+
+      <div class="settings-card">
+        <h3>AI CONNECTION</h3>
+        <p>Connect your own secure AI backend.</p>
+
+        <label for="apiEndpoint">API ENDPOINT</label>
+        <input id="apiEndpoint"
+          placeholder="https://your-server.com/api/chat">
+
+        <label for="apiModel">MODEL NAME</label>
+        <input id="apiModel" placeholder="Your model name">
+
+        <button id="saveSettings" class="primary-btn">
+          SAVE CONFIGURATION
+        </button>
+
+        <p class="settings-note">
+          The endpoint must accept POST requests with a JSON body
+          containing messages and return a JSON response with reply.
+          Keep API secrets on your server, never in this website.
+        </p>
+      </div>
+
+      <div class="settings-card">
+        <h3>WORKSPACE</h3>
+
+        <label for="userName">DISPLAY NAME</label>
+        <input id="userName" placeholder="ORION USER">
+
+        <button id="saveProfile" class="primary-btn">
+          SAVE PROFILE
+        </button>
+      </div>
+
+      <div class="settings-card danger-card">
+        <h3>DATA MANAGEMENT</h3>
+        <p>Manage your locally stored conversations.</p>
+        <button id="deleteAll" class="danger-btn">
+          DELETE ALL CONVERSATIONS
+        </button>
+      </div>
+    </section>
+
+    <footer class="mobile-nav">
+      <button data-page="chat" class="active">◈<small>CHAT</small></button>
+      <button data-page="tools">⚡<small>TOOLS</small></button>
+      <button data-page="prompts">▤<small>PROMPTS</small></button>
+      <button data-page="history">◷<small>HISTORY</small></button>
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
